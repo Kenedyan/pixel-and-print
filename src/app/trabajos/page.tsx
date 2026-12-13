@@ -47,7 +47,7 @@ export default function Trabajos() {
       {loading ? (
         <div className="text-center text-neon-cyan">Cargando proyectos...</div>
       ) : trabajos.length === 0 ? (
-        <div className="text-center text-gray-400">Aún no hay proyectos publicados. Inicia sesión en /admin para subir el primero.</div>
+        <div className="text-center text-gray-400">Aún no hay proyectos publicados.</div>
       ) : (
         <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
           {trabajos.map((t) => (
