@@ -69,8 +69,8 @@ export default function Home() {
         <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[620px] h-[420px] bg-[#2BFF00]/15 blur-[140px] rounded-full pointer-events-none -z-10"></div>
 
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold text-center tracking-tight uppercase leading-[1.05] mb-12">
-          <span className="text-white">ENTRA A LA </span>
-          <span className="text-[#2BFF00] text-glow-green">RED DIGITAL</span>
+          <span className="text-white">ENTRA A </span>
+          <span className="text-[#2BFF00] text-glow-green">PIXEL &amp; PRINT</span>
         </h1>
 
         <div className="grid lg:grid-cols-12 gap-10 items-center">
@@ -195,7 +195,7 @@ export default function Home() {
             <div className="text-3xl md:text-4xl font-heading font-bold text-[#00D4FF] text-glow-cyan">
               6+
             </div>
-            <p className="text-xs md:text-sm text-gray-400 mt-1">Áreas Cyber &amp; Print</p>
+            <p className="text-xs md:text-sm text-gray-400 mt-1">Áreas Pixel &amp; Print</p>
           </div>
           <div>
             <div className="text-3xl md:text-4xl font-heading font-bold text-[#2BFF00] text-glow-green">
@@ -347,7 +347,7 @@ export default function Home() {
       <section className="py-14">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl md:text-5xl font-heading font-bold text-white">
-            Construyendo la Era <span className="text-[#2BFF00]">Cyber &amp; Print</span>
+            Construyendo la Era <span className="text-[#2BFF00]">Pixel &amp; Print</span>
           </h2>
           <p className="text-gray-400 mt-3 text-sm md:text-base">
             Cada módulo de nuestro estudio trabaja conectado para escalar tu marca en línea y en físico.

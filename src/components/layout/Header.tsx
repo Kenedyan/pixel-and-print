@@ -95,7 +95,7 @@ export default function Header() {
             href="/cotizaciones"
             className="hidden sm:inline-flex items-center justify-center bg-[#2BFF00] hover:bg-[#39FF14] text-[#030503] font-bold text-xs md:text-sm px-5 py-2.5 rounded-md tracking-wider transition-all shadow-[0_0_18px_rgba(43,255,0,0.35)] hover:shadow-[0_0_26px_rgba(43,255,0,0.6)]"
           >
-            Entrar a la Red
+            Cotizar
           </Link>
 
           <button
@@ -127,7 +127,7 @@ export default function Header() {
             onClick={() => setMobileMenuOpen(false)}
             className="mt-2 inline-flex items-center justify-center bg-[#2BFF00] text-[#030503] font-bold text-sm px-4 py-2.5 rounded-md"
           >
-            Entrar a la Red
+            Cotizar
           </Link>
         </nav>
       )}

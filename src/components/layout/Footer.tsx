@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-[#185C1B]/60">
           <div>
             <h3 className="text-2xl md:text-3xl font-heading font-bold text-white">
-              Únete a la <span className="text-[#2BFF00]">Red Cyber</span>
+              Únete a <span className="text-[#2BFF00]">Pixel &amp; Print</span>
             </h3>
             <p className="text-gray-400 text-sm mt-1">
               Recibe promociones de impresión, lanzamientos web y novedades digitales.
