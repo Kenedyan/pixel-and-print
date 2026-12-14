@@ -4,7 +4,7 @@ import { Settings, Image as ImageIcon, MapPin } from 'lucide-react';
 
 export default function AjustesTab() {
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [currentMapUrl, setCurrentMapUrl] = useState('');
+  const [currentMapUrl, setCurrentMapUrl] = useState('/mapa-san-cristobal.jpg');
   const [status, setStatus] = useState('');
 
   useEffect(() => {

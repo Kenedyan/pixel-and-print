@@ -93,7 +93,7 @@ export default function Footer() {
             <div className="space-y-2 text-xs text-gray-300">
               <p><span className="text-[#2BFF00]">Email:</span> hola@pixelandprint.mx</p>
               <p><span className="text-[#2BFF00]">Tel:</span> +52 555 123 4567</p>
-              <p><span className="text-[#00D4FF]">Nodo:</span> Centro Tecnológico &amp; Print</p>
+              <p><span className="text-[#00D4FF]">Nodo:</span> San Cristóbal de las Casas, Chiapas</p>
             </div>
           </div>
         </div>

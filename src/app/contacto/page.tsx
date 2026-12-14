@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
+const DEFAULT_MAP_URL = "/mapa-san-cristobal.jpg";
+
 export default function Contacto() {
-  const [mapUrl, setMapUrl] = useState('');
+  const [mapUrl, setMapUrl] = useState(DEFAULT_MAP_URL);
 
   useEffect(() => {
     const fetchMap = async () => {
@@ -33,7 +35,7 @@ export default function Contacto() {
             </div>
             <div>
               <h3 className="font-bold font-heading text-xl mb-1 text-white">Ubicación</h3>
-              <p className="text-gray-400">Ciudad Tecnológica, Sector 7G<br/>Edificio Cyber, Oficina 404</p>
+              <p className="text-gray-400">San Cristóbal de las Casas, Chiapas<br/>Atención digital y presencial</p>
             </div>
           </div>
           
