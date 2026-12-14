@@ -40,30 +40,34 @@ export default function Trabajos() {
   }, []);
 
   return (
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-4xl font-heading font-bold mb-4 text-center text-glow-magenta text-neon-magenta">LO QUE HACEMOS</h1>
-      <p className="text-center text-gray-400 mb-16 max-w-2xl mx-auto">Explora nuestro portafolio de proyectos recientes subidos desde el panel administrativo.</p>
+    <div className="container mx-auto px-4 py-16">
+      <div className="text-center max-w-2xl mx-auto mb-14">
+        <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-white">
+          LO QUE <span className="text-[#2BFF00] text-glow-green">HACEMOS</span>
+        </h1>
+        <p className="text-gray-400">Explora nuestro portafolio de proyectos recientes, reacciona y deja tu comentario en tiempo real.</p>
+      </div>
       
       {loading ? (
-        <div className="text-center text-neon-cyan">Cargando proyectos...</div>
+        <div className="text-center text-[#2BFF00]">Cargando proyectos...</div>
       ) : trabajos.length === 0 ? (
         <div className="text-center text-gray-400">Aún no hay proyectos publicados.</div>
       ) : (
-        <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
           {trabajos.map((t) => (
-            <div key={t.id} className="glass-panel rounded-lg overflow-hidden flex flex-col group border border-cyber-border/50">
+            <div key={t.id} className="glass-panel rounded-2xl overflow-hidden flex flex-col group">
               <div className="h-64 overflow-hidden relative">
-                <div className="absolute inset-0 bg-cyber-dark/20 z-10 group-hover:bg-transparent transition-colors"></div>
+                <div className="absolute inset-0 bg-[#030503]/25 z-10 group-hover:bg-transparent transition-colors"></div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.image_url} alt={t.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               
               <div className="p-6">
-                <h3 className="text-2xl font-bold font-heading mb-2">{t.title}</h3>
+                <h3 className="text-2xl font-bold font-heading mb-2 text-white">{t.title}</h3>
                 <p className="text-gray-400 text-sm mb-6">{t.description}</p>
                 
                 <div className="flex justify-end mb-4">
-                  <Link href="https://wa.me/5211234567890" target="_blank" className="flex items-center gap-2 text-neon-green hover:text-white transition-colors text-sm font-bold bg-neon-green/10 px-3 py-1.5 rounded-sm">
+                  <Link href="https://wa.me/5211234567890" target="_blank" className="flex items-center gap-2 text-[#2BFF00] hover:text-[#030503] hover:bg-[#2BFF00] transition-colors text-sm font-bold bg-[#081108] border border-[#185C1B] px-3.5 py-2 rounded-md">
                     <Phone size={16} /> Me interesa algo así
                   </Link>
                 </div>

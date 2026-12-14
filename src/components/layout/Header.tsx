@@ -45,58 +45,63 @@ export default function Header() {
   };
 
   return (
-    <header className="glass-panel sticky top-0 z-50 border-b border-cyber-border">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 group">
-            <VideoMascot />
-            <Link
-              href="/"
-              onClick={handleLogoClick}
-              className="relative flex items-center select-none touch-manipulation"
-            >
-              <div className="absolute inset-0 bg-neon-cyan/40 blur-2xl rounded-full -z-10 scale-125"></div>
-              <span className="font-glitch text-2xl md:text-3xl tracking-widest cursor-pointer flex items-center transition-colors drop-shadow-[0_0_15px_rgba(0,243,255,0.4)] glitch-wrapper">
-                <span data-text="PIXEL" className="glitch-text text-neon-cyan">
-                  PIXEL
-                  <span className="glitch-text-extra" aria-hidden="true">PIXEL</span>
-                </span>
-                <span data-text="&PRINT" className="glitch-text text-neon-magenta">
-                  &amp;PRINT
-                  <span className="glitch-text-extra" aria-hidden="true">&amp;PRINT</span>
-                </span>
+    <header className="sticky top-0 z-50 bg-[#030503]/85 backdrop-blur-md border-b border-[#185C1B]/60">
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 group">
+          <VideoMascot />
+          <Link
+            href="/"
+            onClick={handleLogoClick}
+            className="relative flex items-center select-none touch-manipulation"
+          >
+            <div className="absolute inset-0 bg-[#2BFF00]/20 blur-2xl rounded-full -z-10 scale-125"></div>
+            <span className="font-glitch text-2xl md:text-3xl tracking-widest cursor-pointer flex items-center transition-colors drop-shadow-[0_0_15px_rgba(43,255,0,0.35)] glitch-wrapper">
+              <span data-text="PIXEL" className="glitch-text text-white">
+                PIXEL
+                <span className="glitch-text-extra" aria-hidden="true">PIXEL</span>
               </span>
-            </Link>
-          </div>
+              <span data-text="&PRINT" className="glitch-text text-[#2BFF00]">
+                &amp;PRINT
+                <span className="glitch-text-extra" aria-hidden="true">&amp;PRINT</span>
+              </span>
+            </span>
+          </Link>
         </div>
 
-        <div className="flex items-center gap-3 md:gap-6">
-          <nav className="hidden md:flex gap-6 font-medium tracking-wide items-center">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hover:text-neon-cyan transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        <nav className="hidden lg:flex gap-7 font-medium tracking-wide text-sm text-gray-300 items-center">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="hover:text-[#2BFF00] transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
+        <div className="flex items-center gap-3">
           {showAdmin && (
             <Link
               href="/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-white transition-colors border border-cyber-border px-3 py-1 rounded-sm hover:border-neon-cyan text-sm font-medium tracking-wide"
+              className="text-[#00D4FF] hover:text-white transition-colors border border-[#00D4FF]/50 px-3 py-1.5 rounded-md hover:border-[#00D4FF] text-xs font-bold tracking-wider uppercase"
             >
               Admin
             </Link>
           )}
 
+          <Link
+            href="/cotizaciones"
+            className="hidden sm:inline-flex items-center justify-center bg-[#2BFF00] hover:bg-[#39FF14] text-[#030503] font-bold text-xs md:text-sm px-5 py-2.5 rounded-md tracking-wider transition-all shadow-[0_0_18px_rgba(43,255,0,0.35)] hover:shadow-[0_0_26px_rgba(43,255,0,0.6)]"
+          >
+            Entrar a la Red
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden text-gray-300 hover:text-neon-cyan transition-colors p-2 border border-cyber-border rounded-sm"
+            className="lg:hidden text-gray-200 hover:text-[#2BFF00] transition-colors p-2 border border-[#185C1B] rounded-md bg-[#081108]"
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileMenuOpen}
           >
@@ -106,17 +111,24 @@ export default function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <nav className="md:hidden border-t border-cyber-border bg-cyber-dark/95 px-4 py-4 flex flex-col gap-3 font-medium tracking-wide">
+        <nav className="lg:hidden border-t border-[#185C1B]/70 bg-[#030503]/95 px-4 py-4 flex flex-col gap-3 font-medium tracking-wide">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="py-1.5 hover:text-neon-cyan transition-colors"
+              className="py-1.5 text-gray-300 hover:text-[#2BFF00] transition-colors"
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/cotizaciones"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-2 inline-flex items-center justify-center bg-[#2BFF00] text-[#030503] font-bold text-sm px-4 py-2.5 rounded-md"
+          >
+            Entrar a la Red
+          </Link>
         </nav>
       )}
     </header>

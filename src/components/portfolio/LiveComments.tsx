@@ -70,18 +70,18 @@ export default function LiveComments({ projectId, initialLikes }: { projectId: s
   };
 
   return (
-    <div className="bg-cyber-dark/80 p-4 rounded-lg border border-cyber-border mt-4">
+    <div className="bg-[#081108] p-4 rounded-xl border border-[#185C1B] mt-4">
       {/* Reactions Bar */}
-      <div className="flex items-center gap-6 mb-4 pb-4 border-b border-cyber-border">
+      <div className="flex items-center gap-6 mb-4 pb-4 border-b border-[#185C1B]/70">
         <button 
           onClick={handleLike}
-          className={`flex items-center gap-2 transition-colors ${hasLiked ? 'text-neon-magenta text-glow-magenta' : 'text-gray-400 hover:text-neon-magenta'}`}
+          className={`flex items-center gap-2 transition-colors ${hasLiked ? 'text-[#2BFF00] text-glow-green' : 'text-gray-400 hover:text-[#2BFF00]'}`}
         >
           <Heart fill={hasLiked ? 'currentColor' : 'none'} size={20} />
           <span className="font-bold text-sm">{likes} Me gusta</span>
         </button>
         <div className="flex items-center gap-2 text-gray-400">
-          <MessageSquare size={20} />
+          <MessageSquare size={20} className="text-[#00D4FF]" />
           <span className="font-bold text-sm">{comments.length} Comentarios</span>
         </div>
       </div>
@@ -89,9 +89,9 @@ export default function LiveComments({ projectId, initialLikes }: { projectId: s
       {/* Live Feed */}
       <div className="space-y-3 mb-4 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar">
         {comments.map(c => (
-          <div key={c.id} className="bg-black/40 p-3 rounded border border-cyber-border/30">
-            <p className="text-sm text-gray-300">{c.text}</p>
-            <span className="text-[10px] text-neon-cyan mt-1 block opacity-70">
+          <div key={c.id} className="bg-[#030503]/80 p-3 rounded-lg border border-[#185C1B]/40">
+            <p className="text-sm text-gray-200">{c.text}</p>
+            <span className="text-[10px] text-[#00D4FF] mt-1 block opacity-80">
               {new Date(c.created_at).toLocaleDateString()} {new Date(c.created_at).toLocaleTimeString()}
             </span>
           </div>
@@ -106,9 +106,9 @@ export default function LiveComments({ projectId, initialLikes }: { projectId: s
           value={newComment}
           onChange={(e) => setNewComment(e.target.value)}
           placeholder="Escribe un comentario..." 
-          className="w-full bg-black/50 border border-cyber-border text-white px-4 py-2 pr-10 text-sm rounded outline-none focus:border-neon-cyan transition-colors"
+          className="w-full bg-[#030503] border border-[#185C1B] text-white px-4 py-2.5 pr-10 text-sm rounded-md outline-none focus:border-[#2BFF00] transition-colors"
         />
-        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-neon-cyan hover:text-white transition-colors">
+        <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#2BFF00] hover:text-white transition-colors">
           <Send size={16} />
         </button>
       </form>

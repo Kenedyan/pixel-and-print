@@ -12,18 +12,22 @@ export default function Servicios() {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-20">
-      <h1 className="text-4xl font-heading font-bold mb-4 text-center text-glow-cyan">NUESTROS SERVICIOS</h1>
-      <p className="text-center text-gray-400 mb-16 max-w-2xl mx-auto">Soluciones integrales de tecnología y publicidad para impulsar tu negocio hacia el futuro.</p>
-      
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div className="container mx-auto px-4 py-16">
+      <div className="text-center max-w-2xl mx-auto mb-14">
+        <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-white">
+          NUESTROS <span className="text-[#2BFF00] text-glow-green">SERVICIOS</span>
+        </h1>
+        <p className="text-gray-400">Soluciones integrales de tecnología y publicidad para impulsar tu negocio hacia el futuro.</p>
+      </div>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {servicios.map((s, i) => (
           <Link href={`/servicios/${s.slug}`} key={i} className="block cursor-pointer">
-            <div className="glass-panel p-8 rounded-lg group hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,243,255,0.2)] hover:border-neon-cyan h-full">
-              <div className="text-neon-cyan mb-6 bg-neon-cyan/10 w-16 h-16 rounded-lg flex items-center justify-center group-hover:bg-neon-cyan group-hover:text-cyber-dark transition-colors">
+            <div className="glass-panel p-8 rounded-2xl group hover:-translate-y-1.5 transition-all duration-300 h-full">
+              <div className={`mb-6 bg-[#081108] border border-[#185C1B] w-16 h-16 rounded-xl flex items-center justify-center transition-colors ${i % 2 === 0 ? "text-[#2BFF00] group-hover:bg-[#2BFF00] group-hover:text-[#030503]" : "text-[#00D4FF] group-hover:bg-[#00D4FF] group-hover:text-[#030503]"}`}>
                 {s.icon}
               </div>
-              <h3 className="text-xl font-bold font-heading mb-3 group-hover:text-neon-cyan transition-colors">{s.titulo}</h3>
+              <h3 className="text-xl font-bold font-heading mb-3 text-white group-hover:text-[#2BFF00] transition-colors">{s.titulo}</h3>
               <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
             </div>
           </Link>
