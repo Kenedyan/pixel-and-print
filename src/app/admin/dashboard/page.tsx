@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { lockAdmin } from '@/lib/adminAccess';
 import { LogOut, Plus, ImageIcon, MessageSquare, Settings, LayoutGrid } from 'lucide-react';
 import TrabajosTab from './components/TrabajosTab';
 import MensajesTab from './components/MensajesTab';
@@ -17,7 +18,8 @@ export default function Dashboard() {
     const checkUser = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        window.location.href = '/admin';
+        lockAdmin();
+        window.location.href = '/';
       } else {
         setUser(session.user);
         setLoading(false);
@@ -28,7 +30,8 @@ export default function Dashboard() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    window.location.href = '/admin';
+    lockAdmin();
+    window.location.href = '/';
   };
 
   if (loading) return <div className="text-center py-20 text-neon-cyan">Verificando acceso...</div>;
